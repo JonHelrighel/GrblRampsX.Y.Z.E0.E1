@@ -138,6 +138,8 @@
 #define WORD_X  10
 #define WORD_Y  11
 #define WORD_Z  12
+#define WORD_A  13 // Eixo extra (E0 da RAMPS 1.4)
+#define WORD_B  14 // Eixo extra (E1 da RAMPS 1.4)
 
 
 // NOTE: When this struct is zeroed, the above defines set the defaults for the system.
@@ -167,7 +169,7 @@ typedef struct {
   float r;         // Arc radius
   float s;         // Spindle speed
   uint8_t t;       // Tool selection
-  float xyz[3];    // X,Y,Z Translational axes
+  float xyz[N_AXIS];    // X,Y,Z,A,B Translational axes
 } gc_values_t;
 
 

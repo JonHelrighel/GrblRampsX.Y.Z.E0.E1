@@ -34,12 +34,20 @@
   #define DEFAULT_X_STEPS_PER_MM (STEPS_PER_REV*MICROSTEPS/MM_PER_REV)
   #define DEFAULT_Y_STEPS_PER_MM (STEPS_PER_REV*MICROSTEPS/MM_PER_REV)
   #define DEFAULT_Z_STEPS_PER_MM (STEPS_PER_REV*MICROSTEPS/MM_PER_REV)
+  // Eixos extras ligados nos conectores E0 (A) e E1 (B) da RAMPS 1.4.
+  // Ajuste esses valores conforme o passo/mm real do seu motor/mecanismo em A e B.
+  #define DEFAULT_A_STEPS_PER_MM (STEPS_PER_REV*MICROSTEPS/MM_PER_REV)
+  #define DEFAULT_B_STEPS_PER_MM (STEPS_PER_REV*MICROSTEPS/MM_PER_REV)
   #define DEFAULT_X_MAX_RATE 7*60.0 // mm/min, cyclone:5, 7 is max for Pulpit Rock CNC
   #define DEFAULT_Y_MAX_RATE 7*60.0 // mm/min, cyclone:5, 7 is max for Pulpit Rock CNC
   #define DEFAULT_Z_MAX_RATE 7*60.0 // mm/min, cyclone:2.5, 7 is max for Pulpit Rock CNC
+  #define DEFAULT_A_MAX_RATE 7*60.0 // mm/min (eixo A / E0)
+  #define DEFAULT_B_MAX_RATE 7*60.0 // mm/min (eixo B / E1)
   #define DEFAULT_X_ACCELERATION (16.0*60*60) // 50*60*60 mm/min^2 = 50 mm/sec^2
   #define DEFAULT_Y_ACCELERATION (16.0*60*60) // 50*60*60 mm/min^2 = 50 mm/sec^2
   #define DEFAULT_Z_ACCELERATION (16.0*60*60) // 50*60*60 mm/min^2 = 50 mm/sec^2
+  #define DEFAULT_A_ACCELERATION (16.0*60*60) // eixo A / E0
+  #define DEFAULT_B_ACCELERATION (16.0*60*60) // eixo B / E1
   // The Pulpit Rock CNC has the following dimensions:
   // X Min = 0
   // X Max = 365
@@ -50,9 +58,12 @@
   #define DEFAULT_X_MAX_TRAVEL 360.0 // mm 360.0
   #define DEFAULT_Y_MAX_TRAVEL 230.0 // mm 230.0
   #define DEFAULT_Z_MAX_TRAVEL 134.0 // mm (from 0 to -135) 134.0
+  // Sem fim de curso em A/B: defina um curso grande o suficiente pra nao travar por soft-limit.
+  #define DEFAULT_A_MAX_TRAVEL 100000.0 // mm (eixo A / E0, sem limite fisico conhecido)
+  #define DEFAULT_B_MAX_TRAVEL 100000.0 // mm (eixo B / E1, sem limite fisico conhecido)
   #define DEFAULT_STEP_PULSE_MICROSECONDS 10
   #define DEFAULT_STEPPING_INVERT_MASK 0
-  #define DEFAULT_DIRECTION_INVERT_MASK ((0<<X_AXIS)|(0<<Y_AXIS)|(0<<Z_AXIS))
+  #define DEFAULT_DIRECTION_INVERT_MASK ((0<<X_AXIS)|(0<<Y_AXIS)|(0<<Z_AXIS)|(0<<A_AXIS)|(0<<B_AXIS))
   #define DEFAULT_STEPPER_IDLE_LOCK_TIME 25 // msec (0-254, 255 keeps steppers enabled), cyclone:255
   #define DEFAULT_STATUS_REPORT_MASK ((BITFLAG_RT_STATUS_MACHINE_POSITION)|(BITFLAG_RT_STATUS_WORK_POSITION)) // |(BITFLAG_RT_STATUS_LIMIT_PINS) only used for debugging limit switches
   #define DEFAULT_JUNCTION_DEVIATION 0.02 // mm

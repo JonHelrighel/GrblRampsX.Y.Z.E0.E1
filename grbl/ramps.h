@@ -38,6 +38,12 @@ extern "C" {
     #if defined(Z_STEP_PIN) && Z_STEP_PIN > -1
       SET_OUTPUT(Z_STEP_PIN);
     #endif
+    #if defined(A_STEP_PIN) && A_STEP_PIN > -1
+      SET_OUTPUT(A_STEP_PIN);
+    #endif
+    #if defined(B_STEP_PIN) && B_STEP_PIN > -1
+      SET_OUTPUT(B_STEP_PIN);
+    #endif
       
     // Initialize Dir Pins
     #if defined(X_DIR_PIN) && X_DIR_PIN > -1
@@ -48,6 +54,12 @@ extern "C" {
     #endif
     #if defined(Z_DIR_PIN) && Z_DIR_PIN > -1
       SET_OUTPUT(Z_DIR_PIN);
+    #endif
+    #if defined(A_DIR_PIN) && A_DIR_PIN > -1
+      SET_OUTPUT(A_DIR_PIN);
+    #endif
+    #if defined(B_DIR_PIN) && B_DIR_PIN > -1
+      SET_OUTPUT(B_DIR_PIN);
     #endif
    
     // Initialize Enable Pins
@@ -60,6 +72,12 @@ extern "C" {
     #if defined(Z_ENABLE_PIN) && Z_ENABLE_PIN > -1
       SET_OUTPUT(Z_ENABLE_PIN);
     #endif
+    #if defined(A_ENABLE_PIN) && A_ENABLE_PIN > -1
+      SET_OUTPUT(A_ENABLE_PIN);
+    #endif
+    #if defined(B_ENABLE_PIN) && B_ENABLE_PIN > -1
+      SET_OUTPUT(B_ENABLE_PIN);
+    #endif
 	}
 
 	/**
@@ -71,10 +89,14 @@ extern "C" {
 			WRITE(X_ENABLE_PIN, HIGH);
 			WRITE(Y_ENABLE_PIN, HIGH);
 			WRITE(Z_ENABLE_PIN, HIGH);
+			WRITE(A_ENABLE_PIN, HIGH);
+			WRITE(B_ENABLE_PIN, HIGH);
 		} else {
 			WRITE(X_ENABLE_PIN, LOW);
 			WRITE(Y_ENABLE_PIN, LOW);
 			WRITE(Z_ENABLE_PIN, LOW);
+			WRITE(A_ENABLE_PIN, LOW);
+			WRITE(B_ENABLE_PIN, LOW);
 		}
 	}
 
@@ -98,6 +120,16 @@ extern "C" {
 		} else {
 			WRITE(Z_STEP_PIN, LOW);
 		}
+		if (CHECK(value, A_STEP_BIT)) {
+			WRITE(A_STEP_PIN, HIGH);
+		} else {
+			WRITE(A_STEP_PIN, LOW);
+		}
+		if (CHECK(value, B_STEP_BIT)) {
+			WRITE(B_STEP_PIN, HIGH);
+		} else {
+			WRITE(B_STEP_PIN, LOW);
+		}
 	}
 
 	/**
@@ -119,6 +151,16 @@ extern "C" {
 			WRITE(Z_DIR_PIN, LOW);
 		} else {
 			WRITE(Z_DIR_PIN, HIGH);
+		}
+		if (CHECK(value, A_DIRECTION_BIT)) {
+			WRITE(A_DIR_PIN, HIGH);
+		} else {
+			WRITE(A_DIR_PIN, LOW);
+		}
+		if (CHECK(value, B_DIRECTION_BIT)) {
+			WRITE(B_DIR_PIN, HIGH);
+		} else {
+			WRITE(B_DIR_PIN, LOW);
 		}
 	}
 

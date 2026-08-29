@@ -46,7 +46,9 @@
 #define X_STEP_BIT    0 // Position within the STEP MASK
 #define Y_STEP_BIT    1 // Position within the STEP MASK
 #define Z_STEP_BIT    2 // Position within the STEP MASK
-#define STEP_MASK ((1<<X_STEP_BIT)|(1<<Y_STEP_BIT)|(1<<Z_STEP_BIT)) // All step bits
+#define A_STEP_BIT    3 // Position within the STEP MASK (motor conectado no E0 da RAMPS 1.4)
+#define B_STEP_BIT    4 // Position within the STEP MASK (motor conectado no E1 da RAMPS 1.4)
+#define STEP_MASK ((1<<X_STEP_BIT)|(1<<Y_STEP_BIT)|(1<<Z_STEP_BIT)|(1<<A_STEP_BIT)|(1<<B_STEP_BIT)) // All step bits
 
 // Define step direction output pins. 
 // NOTE: Originally grbl require that all direction pins must be on the same port
@@ -54,7 +56,9 @@
 #define X_DIRECTION_BIT   0 // Position within the DIRECTION MASK
 #define Y_DIRECTION_BIT   1 // Position within the DIRECTION MASK
 #define Z_DIRECTION_BIT   2 // Position within the DIRECTION MASK
-#define DIRECTION_MASK ((1<<X_DIRECTION_BIT)|(1<<Y_DIRECTION_BIT)|(1<<Z_DIRECTION_BIT)) // All direction bits
+#define A_DIRECTION_BIT   3 // Position within the DIRECTION MASK (E0)
+#define B_DIRECTION_BIT   4 // Position within the DIRECTION MASK (E1)
+#define DIRECTION_MASK ((1<<X_DIRECTION_BIT)|(1<<Y_DIRECTION_BIT)|(1<<Z_DIRECTION_BIT)|(1<<A_DIRECTION_BIT)|(1<<B_DIRECTION_BIT)) // All direction bits
 
 // NOTE: Originally grbl require an enable/disable output pin for the stepper driver.
 // HOWEVER: None of the driver enable pins are on the same port, therefore a special method from ramps.h is needed
@@ -193,6 +197,16 @@
 #define E1_STEP_PIN        36
 #define E1_DIR_PIN         34
 #define E1_ENABLE_PIN      30
+
+// Eixo A (GRBL) = conector E0 da RAMPS 1.4
+#define A_STEP_PIN         E0_STEP_PIN
+#define A_DIR_PIN          E0_DIR_PIN
+#define A_ENABLE_PIN       E0_ENABLE_PIN
+
+// Eixo B (GRBL) = conector E1 da RAMPS 1.4
+#define B_STEP_PIN         E1_STEP_PIN
+#define B_DIR_PIN          E1_DIR_PIN
+#define B_ENABLE_PIN       E1_ENABLE_PIN
 
 #define SDPOWER            -1
 #define SDSS               53
