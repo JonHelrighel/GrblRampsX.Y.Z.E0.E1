@@ -1,7 +1,10 @@
 # Grbl-RampsX-Y-Z-E0-E1
 
 EN: I adapted user perival's code to use all axes on the RAMPS board with GRBL; the E0 and E1 axes are now treated as the A and B axes.
+
+
 PT: Adaptei o código do usuário perival para utilizar todos os eixos da placa RAMPS com o GRBL; os eixos E0 e E1 agora são tratados como os eixos A e B.
+
 
 ## O que é isso
 
